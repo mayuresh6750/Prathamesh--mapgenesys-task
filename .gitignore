@@ -1,0 +1,40 @@
+# === Environment & Secrets ===
+.env
+*.env.local
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# === Virtual Environments ===
+.venv/
+venv/
+env/
+
+# === Embeddings Cache ===
+.cache/
+
+# === Trace Outputs (runtime) ===
+traces/*/
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# === Testing ===
+.pytest_cache/
+.coverage
+htmlcov/
+
+# === Ruff ===
+.ruff_cache/

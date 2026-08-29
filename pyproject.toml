@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mini-agentic-platform"
+version = "0.1.0"
+description = "Mini Agentic AI Platform — Multi-agent incident analysis & remediation POC"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Platform Engineering" }]
+
+dependencies = [
+    # === LLM Providers ===
+    "groq>=0.9",                    # Primary LLM provider (Groq LPU — fast inference)
+    "openai>=1.30",                 # Optional fallback LLM provider
+
+    # === Local Embeddings ===
+    "sentence-transformers>=2.7",   # BAAI/bge-small-en-v1.5 — local HuggingFace embeddings
+    "torch>=2.2",                   # CPU backend for sentence-transformers
+
+    # === Search & Graph ===
+    "rank_bm25>=0.2",               # BM25 lexical search
+    "networkx>=3.3",                # Knowledge graph (DiGraph)
+    "numpy>=1.26",                  # Embedding matrix operations
+
+    # === Data Validation ===
+    "pydantic>=2.7",                # Models + schemas (BaseModel throughout)
+    "pydantic-settings>=2.2",       # BaseSettings for .env loading
+
+    # === CLI & Output ===
+    "rich>=13.7",                   # Tables, panels, progress bars
+    "typer>=0.12",                  # CLI framework
+
+    # === Orchestration ===
+    "langgraph>=0.2",               # LangGraph StateGraph orchestration engine
+
+    # === Observability ===
+    "structlog>=24.1",              # Structured JSON logging
+
+    # === Validation & HTTP ===
+    "jsonschema>=4.22",             # Tool input JSON Schema validation
+    "httpx>=0.27",                  # Async HTTP (used by groq SDK internally)
+    "python-dotenv>=1.0",           # .env file loading
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+agentic = "src.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = ["--asyncio-mode=auto"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "ANN", "B", "SIM"]
+ignore = ["ANN101", "ANN102"]

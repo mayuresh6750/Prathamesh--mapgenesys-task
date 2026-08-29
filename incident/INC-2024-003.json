@@ -1,0 +1,34 @@
+{
+  "incident_id": "INC-2024-003",
+  "title": "Auth Service elevated pod restarts and 5xx errors",
+  "severity": "SEV-2",
+  "started_at": "2024-11-17T11:00:00Z",
+  "reported_by": "Prometheus alert: auth-service pod crashlooping",
+  "description": "The auth-service is experiencing multiple pod restarts over the last 15 minutes, leading to an elevated 5xx error rate. Authentication requests are timing out, affecting all downstream applications. No recent deployments were made, suggesting a potential memory leak or resource exhaustion.",
+  "affected_services": ["auth-service"],
+  "environment": "production",
+  "region": "us-east-1",
+  "tags": ["auth", "crashloop", "memory-leak"],
+  "initial_hypothesis": "Auth service is crashing due to OOM (Out Of Memory) kills.",
+  "timeline": [
+    {
+      "timestamp": "2024-11-17T10:45:00Z",
+      "event": "Memory utilization on auth-service pods crosses 90%"
+    },
+    {
+      "timestamp": "2024-11-17T10:50:00Z",
+      "event": "First auth-service pod restarted by Kubernetes (OOMKilled)"
+    },
+    {
+      "timestamp": "2024-11-17T10:55:00Z",
+      "event": "Error rate spikes to 2% during pod restarts"
+    },
+    {
+      "timestamp": "2024-11-17T11:00:00Z",
+      "event": "Prometheus fires SEV-2 alert for crashloop backoff"
+    }
+  ],
+  "blast_radius_note": "Restarting the auth-service might temporarily drop active login sessions, but will clear the memory leak. Scaling might just delay the crashes.",
+  "correct_remediation": "Restart auth-service to clear memory leak (simulate_restart).",
+  "naive_wrong_remediation": "Scaling auth-service without restarting existing pods leaves leaking pods active."
+}

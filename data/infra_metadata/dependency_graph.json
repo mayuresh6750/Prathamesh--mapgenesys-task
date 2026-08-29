@@ -1,0 +1,104 @@
+{
+  "description": "Service dependency graph for production environment (us-east-1). Used by the blast-radius calculator to determine downstream impact of any remediation action.",
+  "version": "2024-11-01",
+  "edges": [
+    {
+      "from": "api-gateway",
+      "to": "payment-service",
+      "type": "http",
+      "protocol": "REST",
+      "criticality": "high",
+      "timeout_ms": 5000,
+      "retry_policy": "3x with exponential backoff",
+      "circuit_breaker": false,
+      "note": "Primary checkout flow — all payment requests route through here"
+    },
+    {
+      "from": "api-gateway",
+      "to": "auth-service",
+      "type": "http",
+      "protocol": "REST",
+      "criticality": "high",
+      "timeout_ms": 2000,
+      "retry_policy": "2x with fixed 500ms delay",
+      "circuit_breaker": false,
+      "note": "All API requests require auth token validation"
+    },
+    {
+      "from": "payment-service",
+      "to": "db-proxy",
+      "type": "db",
+      "protocol": "PostgreSQL wire protocol",
+      "criticality": "critical",
+      "pool_size_per_pod": 15,
+      "total_pods": 3,
+      "max_connections_consumed": 45,
+      "circuit_breaker": true,
+      "circuit_breaker_thresholds": {"open_after_failures": 5, "probe_interval_sec": 30},
+      "note": "CRITICAL path — payment-service cannot process payments without DB. Pool exhaustion = 100% error rate."
+    },
+    {
+      "from": "payment-service",
+      "to": "auth-service",
+      "type": "http",
+      "protocol": "REST",
+      "criticality": "medium",
+      "timeout_ms": 1000,
+      "retry_policy": "1x",
+      "circuit_breaker": false,
+      "note": "Payment service calls auth to validate tokens for high-value transactions"
+    },
+    {
+      "from": "payment-service",
+      "to": "kafka",
+      "type": "event",
+      "protocol": "Kafka producer",
+      "criticality": "low",
+      "retry_policy": "kafka-level retries",
+      "circuit_breaker": false,
+      "note": "Payment events published asynchronously — failure does not block payment processing"
+    },
+    {
+      "from": "auth-service",
+      "to": "db-proxy",
+      "type": "db",
+      "protocol": "PostgreSQL wire protocol",
+      "criticality": "high",
+      "pool_size_per_pod": 10,
+      "total_pods": 2,
+      "max_connections_consumed": 20,
+      "circuit_breaker": true,
+      "circuit_breaker_thresholds": {"open_after_failures": 5, "probe_interval_sec": 30},
+      "note": "Auth-service uses the SAME db-proxy instance as payment-service. Pool is SHARED."
+    }
+  ],
+  "blast_radius_rules": {
+    "description": "If you take action on node X, these downstream nodes are affected",
+    "db-proxy": {
+      "directly_affected": ["payment-service", "auth-service"],
+      "transitively_affected": ["api-gateway"],
+      "total_blast_radius": 3,
+      "note": "db-proxy is the most dangerous node — any action here cascades to tier-1 services"
+    },
+    "payment-service": {
+      "directly_affected": ["api-gateway"],
+      "transitively_affected": [],
+      "total_blast_radius": 1
+    },
+    "auth-service": {
+      "directly_affected": ["api-gateway", "payment-service"],
+      "transitively_affected": [],
+      "total_blast_radius": 2
+    },
+    "api-gateway": {
+      "directly_affected": [],
+      "transitively_affected": [],
+      "total_blast_radius": 0
+    },
+    "kafka": {
+      "directly_affected": [],
+      "transitively_affected": [],
+      "total_blast_radius": 0
+    }
+  }
+}

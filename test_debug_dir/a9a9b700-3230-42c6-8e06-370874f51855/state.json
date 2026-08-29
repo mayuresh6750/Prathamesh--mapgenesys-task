@@ -1,0 +1,88 @@
+{
+  "run_id": "a9a9b700-3230-42c6-8e06-370874f51855",
+  "incident_id": "INC-001",
+  "state": "failed",
+  "history": [
+    {
+      "event_id": "a4c26a12-42fa-4808-9faf-41c06abef0fb",
+      "timestamp": "2026-08-27T14:31:46.931824Z",
+      "from_state": "initialized",
+      "to_state": "incident_received",
+      "trigger": "incident_submitted",
+      "data": {
+        "incident_id": "INC-001"
+      }
+    },
+    {
+      "event_id": "f97c0de2-890a-42a9-9a85-f051f5d76b4f",
+      "timestamp": "2026-08-27T14:31:46.933468Z",
+      "from_state": "incident_received",
+      "to_state": "planning",
+      "trigger": "planning_started",
+      "data": {}
+    },
+    {
+      "event_id": "c7a2ae8e-d6cb-4a11-9577-bf91405b0685",
+      "timestamp": "2026-08-27T14:31:46.943928Z",
+      "from_state": "planning",
+      "to_state": "investigating",
+      "trigger": "investigation_started",
+      "data": {}
+    },
+    {
+      "event_id": "36ee5ce7-a225-4997-b286-2d5ee45b63eb",
+      "timestamp": "2026-08-27T14:31:46.949463Z",
+      "from_state": "investigating",
+      "to_state": "evidence_gathered",
+      "trigger": "investigator_evidence_report_received",
+      "data": {
+        "confidence": 0.95
+      }
+    },
+    {
+      "event_id": "0804fcb4-e729-43c4-a166-0b61fc7ee4b4",
+      "timestamp": "2026-08-27T14:31:46.950575Z",
+      "from_state": "evidence_gathered",
+      "to_state": "action_planning",
+      "trigger": "action_planning_started",
+      "data": {}
+    },
+    {
+      "event_id": "98d99555-ea7a-48e9-9fd2-5a93715b2d8b",
+      "timestamp": "2026-08-27T14:31:46.955214Z",
+      "from_state": "action_planning",
+      "to_state": "safety_checking",
+      "trigger": "safety_check_started",
+      "data": {}
+    },
+    {
+      "event_id": "8661da80-1cf1-4c40-b633-4662f7b1a3a8",
+      "timestamp": "2026-08-27T14:31:46.958984Z",
+      "from_state": "safety_checking",
+      "to_state": "executing",
+      "trigger": "execution_started",
+      "data": {}
+    },
+    {
+      "event_id": "7d73617f-7ee5-48d7-8203-c42428ef7b33",
+      "timestamp": "2026-08-27T14:31:46.960040Z",
+      "from_state": "executing",
+      "to_state": "validating_outcome",
+      "trigger": "outcome_validation_started",
+      "data": {}
+    },
+    {
+      "event_id": "0dc10280-050d-4e56-b813-28a9d6b5853d",
+      "timestamp": "2026-08-27T14:31:46.962201Z",
+      "from_state": "validating_outcome",
+      "to_state": "failed",
+      "trigger": "metrics_did_not_improve_after_execution",
+      "data": {}
+    }
+  ],
+  "n_messages": 4,
+  "n_actions": 1,
+  "n_verdicts": 1,
+  "n_execution_results": 1,
+  "updated_at": "2026-08-27T14:31:46.962201+00:00"
+}

@@ -1,0 +1,45 @@
+{
+  "service": "db-proxy",
+  "window_start": "2024-11-15T14:02:00Z",
+  "window_end": "2024-11-15T14:32:00Z",
+  "granularity_sec": 60,
+  "data_points": 30,
+  "metrics": {
+    "connection_pool_utilization_pct": {
+      "description": "Percentage of the 100-connection pool currently in use (active/max*100)",
+      "unit": "percent",
+      "critical_threshold": 90,
+      "values": [43, 44, 43, 45, 44, 45, 45, 45, 45, 45, 46, 46, 46, 55, 67, 75, 82, 91, 96, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98]
+    },
+    "query_p99_ms": {
+      "description": "99th percentile query execution time across all clients",
+      "unit": "ms",
+      "slo_threshold": 500,
+      "values": [78, 80, 79, 82, 81, 83, 80, 82, 81, 80, 84, 83, 84, 120, 380, 820, 1450, 2100, 2800, 3200, 3200, 3200, 3200, 3200, 3200, 3200, 3200, 3200, 3200, 3200]
+    },
+    "pool_wait_queue_depth": {
+      "description": "Number of connection requests waiting for a pool slot",
+      "unit": "count",
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 8, 14, 22, 31, 38, 41, 43, 44, 45, 46, 46, 47, 47, 47, 47]
+    },
+    "slow_queries_per_min": {
+      "description": "Count of queries exceeding 2000ms threshold per minute",
+      "unit": "count",
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 8, 12, 18, 23, 26, 28, 30, 31, 31, 32, 32, 32, 32]
+    },
+    "connections_rejected_per_min": {
+      "description": "Connection requests rejected with max_connections error",
+      "unit": "count",
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 18, 28, 34, 38, 41, 43, 44, 44, 45, 45, 45, 45]
+    }
+  },
+  "annotations": [
+    {"minute": 13, "event": "Pool utilization crosses 55% — first anomaly above baseline"},
+    {"minute": 14, "event": "Slow query detected: SELECT on orders table (2100ms) — missing index suspected"},
+    {"minute": 15, "event": "Pool wait queue appears — 3 requests waiting"},
+    {"minute": 16, "event": "Pool utilization 82% — CRITICAL threshold breached"},
+    {"minute": 17, "event": "Pool at 91% — first connection rejections begin"},
+    {"minute": 18, "event": "Pool fully saturated at 98% — queue depth 38, rejections spiking"},
+    {"minute": 19, "event": "Pool wait queue depth 47 — maximum observed during incident"}
+  ]
+}

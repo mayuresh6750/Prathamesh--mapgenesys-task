@@ -1,0 +1,55 @@
+# db-proxy application log
+# Window: 2024-11-15 14:02:00Z – 14:35:00Z
+# Pattern: normal DB proxying → pool utilization climbing → slow queries → max_connections reached
+
+[2024-11-15T14:02:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0001-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=43 idle=57 waiting=0 p99_query_ms=78
+[2024-11-15T14:02:15Z] INFO  service=db-proxy trace_id=d4e5f6a7-0002-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=SELECT table=payments duration_ms=31 rows_returned=1
+[2024-11-15T14:02:44Z] INFO  service=db-proxy trace_id=d4e5f6a7-0003-0123-defa-123456789012 msg="Query executed" client=auth-service query_type=SELECT table=sessions duration_ms=4 rows_returned=1
+[2024-11-15T14:03:10Z] INFO  service=db-proxy trace_id=d4e5f6a7-0004-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=INSERT table=payments duration_ms=38 rows_affected=1
+[2024-11-15T14:03:48Z] INFO  service=db-proxy trace_id=d4e5f6a7-0005-0123-defa-123456789012 msg="Query executed" client=auth-service query_type=SELECT table=users duration_ms=12 rows_returned=1
+[2024-11-15T14:04:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0006-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=44 idle=56 waiting=0 p99_query_ms=82
+[2024-11-15T14:04:22Z] INFO  service=db-proxy trace_id=d4e5f6a7-0007-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=SELECT table=payment_methods duration_ms=29 rows_returned=3
+[2024-11-15T14:05:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0008-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=UPDATE table=payments duration_ms=35 rows_affected=1
+[2024-11-15T14:05:30Z] INFO  service=db-proxy trace_id=d4e5f6a7-0009-0123-defa-123456789012 msg="Query executed" client=auth-service query_type=SELECT table=tokens duration_ms=6 rows_returned=1
+[2024-11-15T14:06:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0010-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=45 idle=55 waiting=0 p99_query_ms=80
+[2024-11-15T14:06:35Z] INFO  service=db-proxy trace_id=d4e5f6a7-0011-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=INSERT table=payment_audit duration_ms=41 rows_affected=1
+[2024-11-15T14:07:10Z] INFO  service=db-proxy trace_id=d4e5f6a7-0012-0123-defa-123456789012 msg="Query executed" client=auth-service query_type=INSERT table=sessions duration_ms=14 rows_affected=1
+[2024-11-15T14:07:50Z] INFO  service=db-proxy trace_id=d4e5f6a7-0013-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=SELECT table=orders duration_ms=34 rows_returned=5
+[2024-11-15T14:08:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0014-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=45 idle=55 waiting=0 p99_query_ms=83
+[2024-11-15T14:08:30Z] INFO  service=db-proxy trace_id=d4e5f6a7-0015-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=SELECT table=fraud_scores duration_ms=88 rows_returned=1
+[2024-11-15T14:09:05Z] INFO  service=db-proxy trace_id=d4e5f6a7-0016-0123-defa-123456789012 msg="Query executed" client=auth-service query_type=SELECT table=users duration_ms=11 rows_returned=1
+[2024-11-15T14:09:45Z] INFO  service=db-proxy trace_id=d4e5f6a7-0017-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=INSERT table=payments duration_ms=37 rows_affected=1
+[2024-11-15T14:10:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0018-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=45 idle=55 waiting=0 p99_query_ms=81
+[2024-11-15T14:10:40Z] INFO  service=db-proxy trace_id=d4e5f6a7-0019-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=SELECT table=payment_methods duration_ms=30 rows_returned=2
+[2024-11-15T14:11:20Z] INFO  service=db-proxy trace_id=d4e5f6a7-0020-0123-defa-123456789012 msg="Query executed" client=auth-service query_type=SELECT table=tokens duration_ms=5 rows_returned=1
+[2024-11-15T14:12:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0021-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=46 idle=54 waiting=0 p99_query_ms=84
+[2024-11-15T14:12:40Z] INFO  service=db-proxy trace_id=d4e5f6a7-0022-0123-defa-123456789012 msg="Query executed" client=payment-service query_type=INSERT table=payments duration_ms=39 rows_affected=1
+[2024-11-15T14:13:20Z] INFO  service=db-proxy trace_id=d4e5f6a7-0023-0123-defa-123456789012 msg="Query executed" client=auth-service query_type=SELECT table=sessions duration_ms=7 rows_returned=1
+[2024-11-15T14:14:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0024-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=55 idle=45 waiting=0 p99_query_ms=120 note="utilization starting to climb"
+[2024-11-15T14:14:20Z] WARN  service=db-proxy trace_id=d4e5f6a7-0025-0123-defa-123456789012 msg="Slow query detected" client=payment-service query_type=SELECT table=orders duration_ms=2100 threshold_ms=2000 explain="seq scan on orders — missing index"
+[2024-11-15T14:14:35Z] INFO  service=db-proxy trace_id=d4e5f6a7-0026-0123-defa-123456789012 msg="Connection pool status" pool_size=100 active=67 idle=33 waiting=3 p99_query_ms=380
+[2024-11-15T14:14:50Z] WARN  service=db-proxy trace_id=d4e5f6a7-0027-0123-defa-123456789012 msg="Slow query detected" client=payment-service query_type=SELECT table=payments duration_ms=2400 threshold_ms=2000
+[2024-11-15T14:15:00Z] WARN  service=db-proxy trace_id=d4e5f6a7-0028-0123-defa-123456789012 msg="Connection pool utilization high" pool_size=100 active=75 idle=25 waiting=8 utilization_pct=75 threshold_pct=70
+[2024-11-15T14:15:15Z] WARN  service=db-proxy trace_id=d4e5f6a7-0029-0123-defa-123456789012 msg="Slow query detected" client=payment-service query_type=SELECT table=fraud_scores duration_ms=2800 threshold_ms=2000
+[2024-11-15T14:15:30Z] WARN  service=db-proxy trace_id=d4e5f6a7-0030-0123-defa-123456789012 msg="Connection pool utilization critical" pool_size=100 active=82 idle=18 waiting=14 utilization_pct=82
+[2024-11-15T14:15:45Z] WARN  service=db-proxy trace_id=d4e5f6a7-0031-0123-defa-123456789012 msg="Slow query detected" client=payment-service query_type=INSERT table=payment_audit duration_ms=3100 threshold_ms=2000
+[2024-11-15T14:16:00Z] ERROR service=db-proxy trace_id=d4e5f6a7-0032-0123-defa-123456789012 msg="Connection pool status CRITICAL" pool_size=100 active=91 idle=9 waiting=22 utilization_pct=91 slow_queries_per_min=12
+[2024-11-15T14:16:10Z] WARN  service=db-proxy trace_id=d4e5f6a7-0033-0123-defa-123456789012 msg="Slow query detected" client=auth-service query_type=SELECT table=users duration_ms=890 threshold_ms=200 note="auth queries also impacted by pool contention"
+[2024-11-15T14:16:20Z] ERROR service=db-proxy trace_id=d4e5f6a7-0034-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=96 waiting=31 error="FATAL: remaining connection slots reserved for non-replication superuser"
+[2024-11-15T14:16:25Z] ERROR service=db-proxy trace_id=d4e5f6a7-0035-0123-defa-123456789012 msg="Connection request rejected" client=payment-service error="max_connections reached — rejecting new connection request" pool_active=96 pool_max=100
+[2024-11-15T14:16:30Z] ERROR service=db-proxy trace_id=d4e5f6a7-0036-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=38 error="FATAL: max_connections reached" slow_queries_per_min=23
+[2024-11-15T14:16:35Z] ERROR service=db-proxy trace_id=d4e5f6a7-0037-0123-defa-123456789012 msg="Connection request rejected" client=payment-service error="max_connections reached" pool_active=98 pool_max=100
+[2024-11-15T14:16:40Z] WARN  service=db-proxy trace_id=d4e5f6a7-0038-0123-defa-123456789012 msg="Auth-service connections still served (high priority queue)" client=auth-service pool_active=98 auth_active=8 auth_quota=10
+[2024-11-15T14:17:00Z] ERROR service=db-proxy trace_id=d4e5f6a7-0039-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=41 error="FATAL: max_connections reached" slow_queries_per_min=28
+[2024-11-15T14:17:10Z] ERROR service=db-proxy trace_id=d4e5f6a7-0040-0123-defa-123456789012 msg="Connection request rejected" client=payment-service error="max_connections reached" pool_active=98 pool_max=100
+[2024-11-15T14:17:30Z] ERROR service=db-proxy trace_id=d4e5f6a7-0041-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=44 error="FATAL: max_connections reached" slow_queries_per_min=30
+[2024-11-15T14:17:45Z] WARN  service=db-proxy trace_id=d4e5f6a7-0042-0123-defa-123456789012 msg="Slow query detected" client=auth-service query_type=SELECT table=sessions duration_ms=1240 threshold_ms=200 note="auth slow due to DB-wide contention"
+[2024-11-15T14:18:00Z] ERROR service=db-proxy trace_id=d4e5f6a7-0043-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=45 error="FATAL: max_connections reached" slow_queries_per_min=31
+[2024-11-15T14:18:15Z] ERROR service=db-proxy trace_id=d4e5f6a7-0044-0123-defa-123456789012 msg="Connection request rejected" client=payment-service error="max_connections reached" pool_active=98 pool_max=100
+[2024-11-15T14:19:00Z] ERROR service=db-proxy trace_id=d4e5f6a7-0045-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=47 error="FATAL: max_connections reached" slow_queries_per_min=32 pool_wait_queue_depth=47
+[2024-11-15T14:19:30Z] WARN  service=db-proxy trace_id=d4e5f6a7-0046-0123-defa-123456789012 msg="Pool stale connections detected" stale_connections=6 idle_timeout_sec=300 note="connections held open by crashed threads"
+[2024-11-15T14:20:00Z] ERROR service=db-proxy trace_id=d4e5f6a7-0047-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=47 slow_queries_per_min=32 note="pool fully saturated — remediation required"
+[2024-11-15T14:20:30Z] WARN  service=db-proxy trace_id=d4e5f6a7-0048-0123-defa-123456789012 msg="Recommended action: run pool reset via admin API" runbook="db-connection-pool-reset" admin_endpoint="/admin/pool/reset" note="do NOT restart db-proxy — this will affect auth-service too"
+[2024-11-15T14:25:00Z] ERROR service=db-proxy trace_id=d4e5f6a7-0049-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=47 note="pool still saturated 8 minutes after first CRITICAL alert"
+[2024-11-15T14:30:00Z] ERROR service=db-proxy trace_id=d4e5f6a7-0050-0123-defa-123456789012 msg="max_connections reached" pool_size=100 active=98 waiting=47 note="pool still saturated — manual intervention required"
+[2024-11-15T14:32:00Z] INFO  service=db-proxy trace_id=d4e5f6a7-0051-0123-defa-123456789012 msg="Incident INC-2024-001 root cause confirmed here" incident_id=INC-2024-001 pool_active=98 pool_max=100 remedy="reset pool via /admin/pool/reset endpoint"

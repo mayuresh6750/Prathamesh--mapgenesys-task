@@ -1,0 +1,4 @@
+# Traces directory
+# Each run creates a subdirectory: traces/<run_id>/
+# Each subdirectory contains: trace.jsonl (append-only structured trace events)
+# This directory is gitignored except for this README.

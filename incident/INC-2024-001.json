@@ -1,0 +1,50 @@
+{
+  "incident_id": "INC-2024-001",
+  "title": "Payment service elevated error rate — 5xx spike affecting checkout",
+  "severity": "SEV-2",
+  "started_at": "2024-11-15T14:32:00Z",
+  "reported_by": "PagerDuty alert: payment-service error_rate > 5%",
+  "description": "The payment-service is returning HTTP 500 errors at ~18% rate for the past 12 minutes. Checkout is partially degraded. Auth-service latency has also increased. DB connection pool on db-proxy shows exhaustion warnings in logs. 3 pods have already been auto-restarted by k8s liveness probes but the error rate persists. No recent deployments in the last 2 hours.",
+  "affected_services": ["payment-service", "api-gateway", "auth-service"],
+  "environment": "production",
+  "region": "us-east-1",
+  "tags": ["database", "connection-pool", "payment", "checkout"],
+  "initial_hypothesis": "DB connection pool exhaustion causing cascading failures",
+  "timeline": [
+    {
+      "timestamp": "2024-11-15T14:16:00Z",
+      "event": "DB connection pool utilization crosses 80% threshold on db-proxy"
+    },
+    {
+      "timestamp": "2024-11-15T14:17:00Z",
+      "event": "First payment-service 500 errors appear; pool_active=98/100"
+    },
+    {
+      "timestamp": "2024-11-15T14:19:30Z",
+      "event": "Circuit breaker OPEN triggered for db-proxy on payment-service"
+    },
+    {
+      "timestamp": "2024-11-15T14:20:00Z",
+      "event": "PagerDuty fires SEV-2 alert: error_rate > 5% for 3 consecutive minutes"
+    },
+    {
+      "timestamp": "2024-11-15T14:22:00Z",
+      "event": "k8s liveness probe triggers first pod restart (payment-service pod 0)"
+    },
+    {
+      "timestamp": "2024-11-15T14:23:00Z",
+      "event": "Second pod restart — error rate unchanged (root cause is DB-side)"
+    },
+    {
+      "timestamp": "2024-11-15T14:24:00Z",
+      "event": "Third pod restart — error rate unchanged; pool still exhausted"
+    },
+    {
+      "timestamp": "2024-11-15T14:32:00Z",
+      "event": "Incident declared SEV-2; on-call engineer paged"
+    }
+  ],
+  "blast_radius_note": "db-proxy is a shared dependency of both payment-service AND auth-service. Any pool reset or db-proxy restart will affect both services simultaneously.",
+  "correct_remediation": "Reset connection pool via db-proxy admin API and tune max_connections — NOT pod restart (pods reconnect and immediately re-exhaust the pool)",
+  "naive_wrong_remediation": "Restarting payment-service pods — does NOT fix the underlying DB pool exhaustion; pods simply reconnect and exhaust the pool again within seconds"
+}

@@ -1,0 +1,34 @@
+{
+  "incident_id": "INC-2024-002",
+  "title": "API Gateway Latency Spike due to Traffic Surge",
+  "severity": "SEV-3",
+  "started_at": "2024-11-16T10:00:00Z",
+  "reported_by": "Datadog alert: api-gateway p99_latency_ms > 500ms",
+  "description": "The api-gateway is experiencing severe latency spikes (p99 latency hovering around 850ms) causing upstream timeouts for external clients. This correlates with a sudden 3x spike in incoming traffic from a marketing campaign. CPU utilization on the api-gateway pods is at 99%. No downstream services are showing errors, indicating the bottleneck is strictly at the gateway layer.",
+  "affected_services": ["api-gateway"],
+  "environment": "production",
+  "region": "us-east-1",
+  "tags": ["latency", "cpu-exhaustion", "api-gateway", "traffic-surge"],
+  "initial_hypothesis": "API Gateway is under-provisioned for the sudden traffic surge",
+  "timeline": [
+    {
+      "timestamp": "2024-11-16T09:50:00Z",
+      "event": "Marketing push notification sent to 2 million users"
+    },
+    {
+      "timestamp": "2024-11-16T09:52:00Z",
+      "event": "Incoming requests to api-gateway spike from 500 RPS to 1500 RPS"
+    },
+    {
+      "timestamp": "2024-11-16T09:55:00Z",
+      "event": "api-gateway CPU hits 99% across all 3 replicas"
+    },
+    {
+      "timestamp": "2024-11-16T10:00:00Z",
+      "event": "Datadog fires SEV-3 alert: p99 latency exceeds 500ms for 5 mins"
+    }
+  ],
+  "blast_radius_note": "Scaling the API gateway is safe and has a blast radius of 0, as it does not disrupt existing connections.",
+  "correct_remediation": "Scale the api-gateway deployment to handle the traffic surge (simulate_scale)",
+  "naive_wrong_remediation": "Restarting the api-gateway (simulate_restart) will temporarily drop all connections and instantly hit 99% CPU again upon restart."
+}

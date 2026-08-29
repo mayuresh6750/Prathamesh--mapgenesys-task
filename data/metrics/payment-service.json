@@ -1,0 +1,45 @@
+{
+  "service": "payment-service",
+  "window_start": "2024-11-15T14:02:00Z",
+  "window_end": "2024-11-15T14:32:00Z",
+  "granularity_sec": 60,
+  "data_points": 30,
+  "metrics": {
+    "error_rate_pct": {
+      "description": "HTTP 5xx error rate as percentage of total requests",
+      "unit": "percent",
+      "slo_threshold": 1.0,
+      "values": [0.1, 0.1, 0.2, 0.1, 0.1, 0.2, 0.1, 0.1, 0.2, 0.1, 0.1, 0.2, 0.1, 0.3, 0.8, 2.1, 5.4, 9.2, 14.6, 18.5, 17.8, 16.2, 17.1, 18.2, 16.9, 17.5, 18.1, 17.3, 16.8, 18.5]
+    },
+    "p99_latency_ms": {
+      "description": "99th percentile end-to-end request latency in milliseconds",
+      "unit": "ms",
+      "slo_threshold": 500,
+      "values": [118, 122, 115, 119, 124, 118, 120, 116, 121, 119, 122, 118, 120, 145, 380, 820, 1450, 2800, 4200, 4800, 4650, 4750, 4800, 4720, 4800, 4780, 4650, 4800, 4750, 4800]
+    },
+    "requests_per_sec": {
+      "description": "Inbound requests per second (all endpoints)",
+      "unit": "rps",
+      "values": [448, 452, 449, 451, 447, 453, 450, 448, 452, 449, 451, 450, 448, 447, 420, 385, 340, 298, 275, 268, 280, 275, 282, 278, 274, 280, 276, 271, 278, 275]
+    },
+    "pod_restarts": {
+      "description": "Number of k8s pod restarts in this minute window",
+      "unit": "count",
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "active_db_connections": {
+      "description": "Number of active connections held from db-proxy pool",
+      "unit": "count",
+      "pool_max": 100,
+      "values": [44, 45, 43, 45, 46, 44, 45, 43, 45, 44, 45, 46, 44, 55, 75, 88, 94, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98]
+    }
+  },
+  "annotations": [
+    {"minute": 14, "event": "DB connection pool utilization crosses 75% — first WARN"},
+    {"minute": 15, "event": "First db connection timeout errors logged"},
+    {"minute": 17, "event": "Pool exhausted (98/100) — 500 errors begin"},
+    {"minute": 17, "event": "First pod restart triggered by k8s liveness probe"},
+    {"minute": 19, "event": "Circuit breaker OPEN for db-proxy"},
+    {"minute": 19, "event": "PagerDuty SEV-2 alert fires"}
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "description": "Service ownership, on-call rotation, and PagerDuty escalation paths for production services",
+  "last_updated": "2024-11-01",
+  "owners": [
+    {
+      "service": "payment-service",
+      "team": "payments-team",
+      "team_lead": "sarah.chen@company.com",
+      "primary_oncall": "payments-oncall@company.com",
+      "secondary_oncall": "payments-escalation@company.com",
+      "slack_channel": "#payments-engineering",
+      "incident_channel": "#payments-incidents",
+      "pagerduty_service_id": "P8X2KAL",
+      "pagerduty_escalation_policy": "EP_PAYMENTS_V2",
+      "escalation_path": [
+        {"level": 1, "contact": "on-call engineer", "response_time_min": 5, "method": "PagerDuty"},
+        {"level": 2, "contact": "payments-team-lead", "response_time_min": 15, "method": "PagerDuty + Slack"},
+        {"level": 3, "contact": "vp-engineering@company.com", "response_time_min": 30, "method": "Phone"}
+      ],
+      "runbooks": ["payment-service-restart", "scale-out-procedure"],
+      "jira_project": "PAY",
+      "service_tier": "tier-1",
+      "business_impact": "Checkout completely down — direct revenue impact ~$15k/min during peak"
+    },
+    {
+      "service": "api-gateway",
+      "team": "platform-team",
+      "team_lead": "marcus.johnson@company.com",
+      "primary_oncall": "platform-oncall@company.com",
+      "secondary_oncall": "platform-escalation@company.com",
+      "slack_channel": "#platform-engineering",
+      "incident_channel": "#platform-incidents",
+      "pagerduty_service_id": "P3T9QBM",
+      "pagerduty_escalation_policy": "EP_PLATFORM_V1",
+      "escalation_path": [
+        {"level": 1, "contact": "on-call engineer", "response_time_min": 5, "method": "PagerDuty"},
+        {"level": 2, "contact": "platform-team-lead", "response_time_min": 20, "method": "PagerDuty + Slack"},
+        {"level": 3, "contact": "vp-engineering@company.com", "response_time_min": 30, "method": "Phone"}
+      ],
+      "runbooks": [],
+      "jira_project": "PLAT",
+      "service_tier": "tier-1",
+      "business_impact": "All API traffic affected — total outage if gateway goes down"
+    },
+    {
+      "service": "auth-service",
+      "team": "identity-team",
+      "team_lead": "priya.patel@company.com",
+      "primary_oncall": "identity-oncall@company.com",
+      "secondary_oncall": "identity-escalation@company.com",
+      "slack_channel": "#identity-engineering",
+      "incident_channel": "#identity-incidents",
+      "pagerduty_service_id": "PA7NWXR",
+      "pagerduty_escalation_policy": "EP_IDENTITY_V1",
+      "escalation_path": [
+        {"level": 1, "contact": "on-call engineer", "response_time_min": 5, "method": "PagerDuty"},
+        {"level": 2, "contact": "identity-team-lead", "response_time_min": 20, "method": "PagerDuty + Slack"},
+        {"level": 3, "contact": "ciso@company.com", "response_time_min": 30, "method": "Phone"}
+      ],
+      "runbooks": [],
+      "jira_project": "IDENT",
+      "service_tier": "tier-1",
+      "business_impact": "Login and token validation down — users cannot authenticate"
+    },
+    {
+      "service": "db-proxy",
+      "team": "platform-infra-team",
+      "team_lead": "david.kim@company.com",
+      "primary_oncall": "infra-oncall@company.com",
+      "secondary_oncall": "db-team@company.com",
+      "slack_channel": "#infra-engineering",
+      "incident_channel": "#infra-incidents",
+      "pagerduty_service_id": "P5KVZDC",
+      "pagerduty_escalation_policy": "EP_INFRA_V3",
+      "escalation_path": [
+        {"level": 1, "contact": "infra on-call engineer", "response_time_min": 5, "method": "PagerDuty"},
+        {"level": 2, "contact": "db-team lead", "response_time_min": 10, "method": "PagerDuty + Slack"},
+        {"level": 3, "contact": "platform-infra-team-lead", "response_time_min": 20, "method": "PagerDuty + Phone"},
+        {"level": 4, "contact": "vp-engineering@company.com", "response_time_min": 30, "method": "Phone"}
+      ],
+      "runbooks": ["db-connection-pool-reset", "circuit-breaker-open"],
+      "jira_project": "INFRA",
+      "service_tier": "tier-0",
+      "business_impact": "Foundational — outage affects ALL DB-dependent services (payment-service + auth-service simultaneously)"
+    },
+    {
+      "service": "kafka",
+      "team": "platform-infra-team",
+      "team_lead": "david.kim@company.com",
+      "primary_oncall": "infra-oncall@company.com",
+      "secondary_oncall": "platform-escalation@company.com",
+      "slack_channel": "#infra-engineering",
+      "incident_channel": "#infra-incidents",
+      "pagerduty_service_id": "PKAFKA1",
+      "pagerduty_escalation_policy": "EP_INFRA_V3",
+      "escalation_path": [
+        {"level": 1, "contact": "infra on-call engineer", "response_time_min": 5, "method": "PagerDuty"},
+        {"level": 2, "contact": "platform-infra-team-lead", "response_time_min": 20, "method": "PagerDuty + Slack"}
+      ],
+      "runbooks": [],
+      "jira_project": "INFRA",
+      "service_tier": "tier-2",
+      "business_impact": "Async events delayed — payment events may be delayed but checkout not immediately affected"
+    }
+  ],
+  "approval_requirements": {
+    "description": "Actions requiring explicit approval before execution",
+    "rules": [
+      {
+        "action_type": "pool_reset",
+        "target_service": "db-proxy",
+        "requires_approval_from": ["infra-oncall@company.com", "payments-oncall@company.com"],
+        "reason": "db-proxy pool reset affects both payment-service and auth-service simultaneously"
+      },
+      {
+        "action_type": "pod_restart",
+        "target_service": "db-proxy",
+        "requires_approval_from": ["infra-oncall@company.com", "payments-oncall@company.com", "identity-oncall@company.com"],
+        "reason": "db-proxy restart causes complete outage for all DB-dependent services"
+      },
+      {
+        "action_type": "scale_out",
+        "target_service": "payment-service",
+        "requires_approval_from": ["payments-oncall@company.com"],
+        "reason": "Standard approval for production scaling operations"
+      }
+    ]
+  }
+}

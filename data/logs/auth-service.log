@@ -1,0 +1,53 @@
+# auth-service application log
+# Window: 2024-11-15 14:02:00Z – 14:35:00Z
+# Pattern: normal auth traffic → elevated latency (soft cascade from DB pool exhaustion) → dependency errors
+
+[2024-11-15T14:02:05Z] INFO  service=auth-service trace_id=b2c3d4e5-0001-8901-bcde-f12345678901 msg="Token validation request" user_id=user_9021 method=GET endpoint=/v1/token/validate
+[2024-11-15T14:02:06Z] INFO  service=auth-service trace_id=b2c3d4e5-0001-8901-bcde-f12345678901 msg="Token validated successfully" user_id=user_9021 duration_ms=8 db_query_ms=4 db_pool_active=18
+[2024-11-15T14:02:38Z] INFO  service=auth-service trace_id=b2c3d4e5-0002-8901-bcde-f12345678901 msg="Login request received" user_id=user_3305 method=POST endpoint=/v1/auth/login
+[2024-11-15T14:02:40Z] INFO  service=auth-service trace_id=b2c3d4e5-0002-8901-bcde-f12345678901 msg="Login successful" user_id=user_3305 duration_ms=21 db_query_ms=14 session_created=true db_pool_active=18
+[2024-11-15T14:03:12Z] INFO  service=auth-service trace_id=b2c3d4e5-0003-8901-bcde-f12345678901 msg="Token validation request" user_id=user_7710 duration_ms=7 db_query_ms=3 db_pool_active=19
+[2024-11-15T14:03:48Z] INFO  service=auth-service trace_id=b2c3d4e5-0004-8901-bcde-f12345678901 msg="Token refreshed successfully" user_id=user_2201 duration_ms=18 db_query_ms=11 db_pool_active=19
+[2024-11-15T14:04:21Z] INFO  service=auth-service trace_id=b2c3d4e5-0005-8901-bcde-f12345678901 msg="Health check OK" pod=auth-service-5c9b7d-jmn3r replicas=2 db_pool_active=19 db_pool_max=50
+[2024-11-15T14:04:55Z] INFO  service=auth-service trace_id=b2c3d4e5-0006-8901-bcde-f12345678901 msg="Token validation request" user_id=user_8833 duration_ms=9 db_query_ms=5 db_pool_active=20
+[2024-11-15T14:05:30Z] INFO  service=auth-service trace_id=b2c3d4e5-0007-8901-bcde-f12345678901 msg="Login successful" user_id=user_4412 duration_ms=22 db_query_ms=13 db_pool_active=20
+[2024-11-15T14:06:10Z] INFO  service=auth-service trace_id=b2c3d4e5-0008-8901-bcde-f12345678901 msg="Token validated successfully" user_id=user_1199 duration_ms=7 db_query_ms=4 db_pool_active=20
+[2024-11-15T14:06:45Z] INFO  service=auth-service trace_id=b2c3d4e5-0009-8901-bcde-f12345678901 msg="Token validation request" user_id=user_5521 duration_ms=8 db_query_ms=4 db_pool_active=21
+[2024-11-15T14:07:22Z] INFO  service=auth-service trace_id=b2c3d4e5-0010-8901-bcde-f12345678901 msg="Login successful" user_id=user_9934 duration_ms=19 db_query_ms=12 db_pool_active=21
+[2024-11-15T14:07:58Z] INFO  service=auth-service trace_id=b2c3d4e5-0011-8901-bcde-f12345678901 msg="Health check OK" pod=auth-service-5c9b7d-jmn3r replicas=2 db_pool_active=21 db_pool_max=50
+[2024-11-15T14:08:33Z] INFO  service=auth-service trace_id=b2c3d4e5-0012-8901-bcde-f12345678901 msg="Token validated successfully" user_id=user_6621 duration_ms=9 db_query_ms=5 db_pool_active=22
+[2024-11-15T14:09:12Z] INFO  service=auth-service trace_id=b2c3d4e5-0013-8901-bcde-f12345678901 msg="Token refreshed successfully" user_id=user_8801 duration_ms=20 db_query_ms=12 db_pool_active=22
+[2024-11-15T14:09:51Z] INFO  service=auth-service trace_id=b2c3d4e5-0014-8901-bcde-f12345678901 msg="Token validated successfully" user_id=user_3315 duration_ms=8 db_query_ms=4 db_pool_active=22
+[2024-11-15T14:10:30Z] INFO  service=auth-service trace_id=b2c3d4e5-0015-8901-bcde-f12345678901 msg="Login successful" user_id=user_7723 duration_ms=21 db_query_ms=13 db_pool_active=23
+[2024-11-15T14:11:05Z] INFO  service=auth-service trace_id=b2c3d4e5-0016-8901-bcde-f12345678901 msg="Token validated successfully" user_id=user_4490 duration_ms=8 db_query_ms=4 db_pool_active=23
+[2024-11-15T14:11:45Z] INFO  service=auth-service trace_id=b2c3d4e5-0017-8901-bcde-f12345678901 msg="Health check OK" pod=auth-service-5c9b7d-jmn3r replicas=2 db_pool_active=23 db_pool_max=50
+[2024-11-15T14:12:20Z] INFO  service=auth-service trace_id=b2c3d4e5-0018-8901-bcde-f12345678901 msg="Token validation request" user_id=user_2278 duration_ms=10 db_query_ms=6 db_pool_active=24
+[2024-11-15T14:13:00Z] INFO  service=auth-service trace_id=b2c3d4e5-0019-8901-bcde-f12345678901 msg="Login successful" user_id=user_6602 duration_ms=22 db_query_ms=14 db_pool_active=24
+[2024-11-15T14:13:40Z] INFO  service=auth-service trace_id=b2c3d4e5-0020-8901-bcde-f12345678901 msg="Token validated successfully" user_id=user_9901 duration_ms=9 db_query_ms=5 db_pool_active=24
+[2024-11-15T14:14:20Z] INFO  service=auth-service trace_id=b2c3d4e5-0021-8901-bcde-f12345678901 msg="Token validated successfully" user_id=user_1122 duration_ms=11 db_query_ms=7 db_pool_active=25
+[2024-11-15T14:15:05Z] INFO  service=auth-service trace_id=b2c3d4e5-0022-8901-bcde-f12345678901 msg="Login successful" user_id=user_8840 duration_ms=25 db_query_ms=17 db_pool_active=26
+[2024-11-15T14:15:40Z] WARN  service=auth-service trace_id=b2c3d4e5-0023-8901-bcde-f12345678901 msg="DB query latency elevated" query=SELECT_session pool_active=31 db_query_ms=280 threshold_ms=100
+[2024-11-15T14:16:10Z] WARN  service=auth-service trace_id=b2c3d4e5-0024-8901-bcde-f12345678901 msg="DB query latency elevated" query=SELECT_user pool_active=36 db_query_ms=540 threshold_ms=100
+[2024-11-15T14:16:45Z] WARN  service=auth-service trace_id=b2c3d4e5-0025-8901-bcde-f12345678901 msg="DB query latency elevated" query=SELECT_token pool_active=40 db_query_ms=890 threshold_ms=100
+[2024-11-15T14:17:05Z] WARN  service=auth-service trace_id=b2c3d4e5-0026-8901-bcde-f12345678901 msg="Token validation slow — DB contention on db-proxy" db_query_ms=1240 pool_active=43 db_pool_max=50
+[2024-11-15T14:17:20Z] WARN  service=auth-service trace_id=b2c3d4e5-0027-8901-bcde-f12345678901 msg="Downstream dependency payment-service unhealthy" endpoint=payment-service status=degraded http_check_ms=320
+[2024-11-15T14:17:30Z] ERROR service=auth-service trace_id=b2c3d4e5-0028-8901-bcde-f12345678901 msg="Login failed — DB query timeout" user_id=user_3388 db_query_ms=2200 error="query execution timeout after 2000ms"
+[2024-11-15T14:17:40Z] ERROR service=auth-service trace_id=b2c3d4e5-0029-8901-bcde-f12345678901 msg="Token validation failed — DB timeout" user_id=user_7701 db_query_ms=2100 error="query execution timeout" status=500
+[2024-11-15T14:17:50Z] WARN  service=auth-service trace_id=b2c3d4e5-0030-8901-bcde-f12345678901 msg="Downstream dependency payment-service unreachable" endpoint=payment-service http_status=503 error="circuit breaker open"
+[2024-11-15T14:18:00Z] ERROR service=auth-service trace_id=b2c3d4e5-0031-8901-bcde-f12345678901 msg="Login failed — DB query timeout" user_id=user_4455 db_query_ms=2050 error="query execution timeout" db_pool_active=45
+[2024-11-15T14:18:15Z] ERROR service=auth-service trace_id=b2c3d4e5-0032-8901-bcde-f12345678901 msg="Token validation failed — DB timeout" user_id=user_5521 error="query execution timeout" status=500
+[2024-11-15T14:18:30Z] WARN  service=auth-service trace_id=b2c3d4e5-0033-8901-bcde-f12345678901 msg="Retry storm from payment-service detected — auth token re-validations spiking" rps=310 normal_rps=120
+[2024-11-15T14:19:00Z] ERROR service=auth-service trace_id=b2c3d4e5-0034-8901-bcde-f12345678901 msg="Login failed — DB pool wait queue depth critical" pool_wait_depth=38 pool_active=46 db_pool_max=50
+[2024-11-15T14:19:20Z] ERROR service=auth-service trace_id=b2c3d4e5-0035-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/auth/login status=500 error="db pool wait queue full" duration_ms=2500
+[2024-11-15T14:19:40Z] ERROR service=auth-service trace_id=b2c3d4e5-0036-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/token/validate status=500 error="db pool wait queue full" duration_ms=2400
+[2024-11-15T14:20:00Z] WARN  service=auth-service trace_id=b2c3d4e5-0037-8901-bcde-f12345678901 msg="Auth service error rate elevated" error_rate_pct=2.8 slo_threshold=1.0 alert="approaching SLO breach"
+[2024-11-15T14:20:30Z] ERROR service=auth-service trace_id=b2c3d4e5-0038-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/token/validate status=500 error="db timeout" duration_ms=2200
+[2024-11-15T14:21:00Z] WARN  service=auth-service trace_id=b2c3d4e5-0039-8901-bcde-f12345678901 msg="Auth service degraded — DB pool shared with payment-service on db-proxy" note="auth is secondary victim of db-proxy pool exhaustion"
+[2024-11-15T14:21:30Z] ERROR service=auth-service trace_id=b2c3d4e5-0040-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/auth/login status=500 error="db timeout" duration_ms=2350
+[2024-11-15T14:22:00Z] ERROR service=auth-service trace_id=b2c3d4e5-0041-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/token/validate status=500 error="db timeout" duration_ms=2400
+[2024-11-15T14:22:30Z] WARN  service=auth-service trace_id=b2c3d4e5-0042-8901-bcde-f12345678901 msg="Auth error rate" error_rate_pct=3.1 db_pool_active=46 db_pool_max=50
+[2024-11-15T14:23:00Z] ERROR service=auth-service trace_id=b2c3d4e5-0043-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/token/validate status=500 error="db timeout" duration_ms=2100
+[2024-11-15T14:24:00Z] ERROR service=auth-service trace_id=b2c3d4e5-0044-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/auth/login status=500 error="db timeout" duration_ms=2200
+[2024-11-15T14:25:00Z] WARN  service=auth-service trace_id=b2c3d4e5-0045-8901-bcde-f12345678901 msg="Auth service p99 latency critical" p99_latency_ms=2800 slo_threshold_ms=500
+[2024-11-15T14:26:00Z] ERROR service=auth-service trace_id=b2c3d4e5-0046-8901-bcde-f12345678901 msg="HTTP 500 returned to client" endpoint=/v1/token/validate status=500 error="db timeout" duration_ms=2300
+[2024-11-15T14:32:00Z] INFO  service=auth-service trace_id=b2c3d4e5-0047-8901-bcde-f12345678901 msg="Incident INC-2024-001 affects auth-service as secondary victim" incident_id=INC-2024-001 root_cause="shared db-proxy pool exhaustion"
